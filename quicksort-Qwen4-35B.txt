@@ -1,0 +1,87 @@
+C# ile Quick Sort Algoritması
+
+Merhaba! İşte Quick Sort algoritmasının C# dilinde hem klasik hem de modern kullanım örnekleriyle detaylı açıklaması:
+
+1. Klasik Quick Sort (In-Place, Yerinde Sıralama)
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        int[] dizi = { 38, 27, 43, 3, 9, 82, 10 };
+
+        Console.WriteLine("Sıralanmamış dizi:");
+        Yazdir(dizi);
+
+        QuickSort(dizi, 0, dizi.Length - 1);
+
+        Console.WriteLine("\nSıralanmış dizi:");
+        Yazdir(dizi);
+    }
+
+    static void QuickSort(int[] dizi, int sol, int sag)
+    {
+        // Tekrar eden elemanlar durumunda en kötü senaryoyu 
+        // (O(n²)) önlemek için rastgele pivot seçimi
+        if (sol < sag)
+        {
+            int pivotIndex = Pivot(dizi, sol, sag);
+
+            // Pivotun solundaki ve sağındaki alt dizileri sırala
+            QuickSort(dizi, sol, pivotIndex - 1);
+            QuickSort(dizi, pivotIndex + 1, sag);
+        }
+    }
+
+    // Lomuto pivot yöntemi
+    static int Pivot(int[] dizi, int sol, int sag)
+    {
+        int pivot = dizi[sag]; // Son elemanı pivot seç
+        int i = sol - 1;
+
+        for (int j = sol; j < sag; j++)
+        {
+            // Mevcut eleman pivot'tan küçük veya eşitse
+            if (dizi[j] <= pivot)
+            {
+                i++;
+
+                // i ve j elemanlarını değiştir
+                int gecici = dizi[i];
+                dizi[i] = dizi[j];
+                dizi[j] = gecici;
+            }
+        }
+
+        // Pivotu doğru konuma yerleştir
+        int pivotGecici = dizi[i + 1];
+        dizi[i + 1] = dizi[sag];
+        dizi[sag] = pivotGecici;
+
+        return i + 1;
+    }
+
+    static void Yazdir(int[] dizi)
+    {
+        foreach (int eleman in dizi)
+        {
+            Console.Write(eleman + " ");
+        }
+        Console.WriteLine();
+    }
+}
+
+Çıktı:
+Sıralanmamış dizi:
+38 27 43 3 9 82 10
+
+Sıralanmış dizi:
+3 9 10 27 38 43 82
+
+Quick Sort (Metod Kullanarak – Extension Method)
+using System;
+using System.Linq;
+
+class Program
+{

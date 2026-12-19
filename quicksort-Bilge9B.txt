@@ -1,0 +1,72 @@
+C# dilinde bir Quick Sort (Hızlı Sıralama) algoritması örneği aşağıda yer almaktadır. Bu örnek, bir tamsayı dizisini küçükten büyüğe doğru sıralamaktadır:
+
+using System;
+
+public class QuickSort
+{
+    public static void Sort(int[] arr)
+    {
+        if (arr.Length <= 1)
+        {
+            return;
+        }
+
+        int pivot = arr[0];
+        int left = 1;
+        int right = arr.Length - 2;
+
+        while (left <= right)
+        {
+            while (arr[right] >= pivot)
+            {
+                right--;
+            }
+
+            arr[left] = arr[right];
+            while (arr[left] <= pivot)
+            {
+                left++;
+            }
+
+            arr[right] = arr[left];
+        }
+
+        arr[left] = pivot;
+
+        Sort(arr, 0, left - 1);
+        Sort(arr, left + 1, right);
+    }
+
+    public static void Sort(int[] arr, int start, int end)
+    {
+        if (start >= end)
+            return;
+
+        int pivotIndex = start + (end - start) / 2;
+
+        Swap(arr, pivotIndex, end);
+
+        Sort(arr, start, pivotIndex - 1);
+        Sort(arr, pivotIndex + 1, end);
+    }
+
+    public static void Swap(int[] arr, int i, int j)
+    {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+    }
+
+    public static void Main(string[] args)
+    {
+        int[] numbers = { 5, 4, 3, 2, 1 };
+        Sort(numbers);
+        Console.WriteLine(string.Join(", ", numbers));
+    }
+}
+
+QuickSort: Hızlı sıralama algoritmasıdır.
+Pivot Seçimi: Pivot değeri, dizinin ilk elemanı olarak belirlenir.
+Bölme İşlemi: Pivot değerinden büyük olan elemanlar dizinin sağ tarafına, küçük olanlar ise sol tarafına yerleştirilir.
+Özyineleme: Algoritma, sol ve sağ alt diziler için aynı işlemi tekrarlayarak diziyi tamamen sıralar.
+Swap: Dizideki elemanların yerlerini değiştirmek için geçici değişken kullanılarak yapılan yer değiştirme işlemidir.
